@@ -1,0 +1,139 @@
+* * *
+* * *
+* * *
+
+
+import java.util.Scanner;
+import java.util.ArrayList;
+class Bank
+{
+    String name;
+    long account_number;
+    private float balance;
+    ArrayList<Float> deposite_history = new ArrayList<>();
+    ArrayList<Float> withdrawl_history = new ArrayList<>();
+
+    Bank() {}
+
+    Bank(String name, long number)
+    {
+        this.name = name;
+        this.account_number = number;
+    }
+    float balance()
+    {
+        return balance;
+    }
+    
+    public void deposite(float amount)
+    {
+        deposite_history.add(amount);
+        balance = balance + amount;
+    }
+    
+    public void withdrawl(float amount)
+    {
+        if(amount > balance)
+            System.out.println("Not enough amount");
+        else{
+        withdrawl_history.add(amount);
+        balance = balance - amount;
+        System.out.println("Your amount "+amount+" withdral ");
+        }
+    }
+    
+    public void process()
+    {
+        Scanner z = new Scanner(System.in);
+        
+        System.out.println("1. Deposite");
+        System.out.println("2. Withdrawel");
+        System.out.println("3. Balance");
+        System.out.println("4. Account_info");
+        System.out.println("5. Exit");
+        
+        while(true)
+        {
+            System.out.print("Enter Choose :");
+            int choose = z.nextInt();
+            
+            if(choose == 5)
+            {
+                System.out.println("Thank You "+name);
+                break;}
+                
+            
+          switch(choose)
+            {
+                case 1:
+                    System.out.print("Enetr amount to deposite : ");
+                    float amountd = z.nextInt();
+                     deposite(amountd);
+                    System.out.println();
+                    System.out.println("Your amount "+amountd+" deposited ");
+                    break;
+                
+                case 2:
+                    System.out.print("Enetr amount to withdral : ");
+                    float amountw = z.nextInt();
+                     withdrawl(amountw);
+                    System.out.println();
+                    break;
+                case 3:
+                    System.out.println("Current amount :"+balance());
+                    break;
+                case 4:
+                    account_info();
+                    System.out.println();
+                    break;
+            }
+        }
+    }
+    public void account_info()
+    {
+        System.out.println("----------------------------------------");
+        System.out.println("Account holder Name : "+name);
+        System.out.println("Account number : "+account_number);
+    
+        
+        if(deposite_history.size() == 0)
+        {
+            System.out.println("No deposite");
+        }
+        else{
+            System.out.print("Amount deposite_history : ");
+        for(int index =0; index < deposite_history.size();index++)
+                System.out.print(deposite_history.get(index)+" ");
+        System.out.println();}
+        
+        
+        if(withdrawl_history.size() == 0)
+        {
+            System.out.println("No withdrawl");
+        }
+        else{
+        System.out.print("Amount withdrawl_history : ");
+        for(int index =0; index < withdrawl_history.size();index++)
+            System.out.print(withdrawl_history.get(index)+" ");
+        System.out.println();}
+        System.out.println("Current balance :"+balance());
+        
+        System.out.println("----------------------------------------");
+    }
+}
+
+class Main
+{
+    public static void main(String[] args) {
+
+        Scanner s = new Scanner(System.in);
+
+        System.out.print("Enter Account Holder Name for creating account : ");
+        Bank account1 = new Bank(s.nextLine(),971555);
+        account1.process();
+        
+        System.out.print("Enter Account Holder Name for creating account : ");
+        Bank account2 = new Bank(s.nextLine(),975050);
+        account2.process();
+        }
+    }
